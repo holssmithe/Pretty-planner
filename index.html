@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pretty 2027">
+<title>Pretty in Pink 2027</title>
+<style>
+:root{--bg:#f9c9da;--page:#fff8fa;--ink:#8a3158;--soft:#9d5c77;--wine:#c2457c;--on:#fff;--line:#f5bfd3;--blush:#ffe3ed;--lace:#fff;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle,var(--lace) 3px,transparent 4px) 0 0/22px 22px,var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",sans-serif}
+.wrap{max-width:760px;margin:auto;padding:14px 12px 40px}
+h1,h2,h3,.serif{font-family:Didot,"Bodoni 72","Playfair Display",Georgia,serif;font-weight:400;line-height:1.2}
+h1{font-size:2.1rem;margin:0}h2{font-size:1.6rem;margin:0 0 10px}h3{font-size:1.15rem;margin:22px 0 8px}
+.script{font-family:"Snell Roundhand","Savoye LET",cursive}
+header{background:var(--wine);color:var(--on);padding:22px 20px;border-radius:6px 26px 0 0;border:1px solid var(--wine)}
+header p{margin:4px 0 0}
+nav{display:flex;gap:4px;overflow-x:auto;background:var(--page);padding:8px 8px 0;position:sticky;top:0;z-index:2}
+nav button{border:0;border-radius:0 0 12px 12px;background:var(--blush);color:var(--ink);white-space:nowrap;padding:9px 14px}
+nav button.on{background:var(--wine);color:var(--on);padding-bottom:16px}
+main{background:var(--page);padding:22px 18px 30px;border-radius:0 0 26px 6px;min-height:60vh}
+button,input,textarea,select{font:inherit;color:var(--ink)}
+button{cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+button.go{background:var(--wine);color:var(--on);border-color:var(--wine)}
+:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+input,textarea,select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 2px;border-radius:0}
+textarea{min-height:110px;resize:vertical;line-height:32px;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-attachment:local;border:0;padding:0 4px}
+select option{background:var(--page)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--wine);flex:none}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0}
+.row>input:not([type=checkbox]){flex:1;min-width:0}
+.done{text-decoration:line-through;color:var(--soft)}
+.x{border:0;color:var(--soft);padding:4px 8px}
+.muted{color:var(--soft);font-size:.9rem}
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:18px 14px}
+.folder{border:0;border-radius:8px;padding:0;text-align:center}
+.icon{display:block;height:88px;margin-top:12px;border-radius:4px 10px 10px 10px;position:relative;background-size:64px 64px;box-shadow:inset 0 0 0 2px #0002,0 5px 8px -5px #0008}
+.icon:before{content:"";position:absolute;left:0;top:-11px;width:45%;height:12px;border-radius:9px 12px 0 0;background:inherit}
+.folder span:last-child{display:block;margin-top:6px}
+.card{border-top:1px solid var(--line);padding:12px 0}
+.bar{height:8px;background:var(--blush);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--wine)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.days button{padding:6px 0;font-size:.8rem}.days button.on{background:var(--wine);color:var(--on)}
+.board{columns:2;column-gap:12px}@media(min-width:620px){.board{columns:3}}
+figure{break-inside:avoid;margin:0 0 14px;background:var(--blush);padding:8px}
+figure img{width:100%;display:block}
+#status{font-size:.8rem;text-align:right;min-height:20px;color:var(--soft)}
+.lace{height:18px;background:radial-gradient(circle at 12px 0,transparent 3px,var(--lace) 4px 11px,transparent 12px) 0 0/24px 18px repeat-x}
+header{border:6px double var(--lace);border-radius:30px 30px 0 0;text-align:center}
+main{border:3px dashed var(--line);border-radius:0 0 30px 30px}
+h2:before{content:"🎀 "}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cal b{font-size:.75rem;text-align:center}
+.cal button{border-radius:10px;min-height:58px;padding:2px;font-size:.75rem;overflow:hidden;vertical-align:top}
+.cal button span{display:block;background:var(--blush);border-radius:4px;font-size:.62rem;white-space:nowrap;overflow:hidden}
+.cal button.on{border:2px solid var(--wine)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:8px}
+.tile{background:var(--blush);border-radius:18px;padding:10px;text-align:center}
+.big{font-size:2rem;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+header{background:#fbd3e1;color:var(--ink);border-color:var(--lace);box-shadow:0 0 0 3px #f4a9c4}
+header h1:after{content:" 🎀"}
+nav button.on,button.go{background:#c2457c}
+main{box-shadow:inset 0 0 0 5px #fff}
+</style>
+<style id="fontcss"></style>
+</head>
+<body>
+<div class="wrap">
+<header><h1><span class="script">Pretty in pink</span> 2027</h1><p id="date"></p></header><div class="lace"></div>
+<nav id="nav"></nav>
+<main id="main">Opening your book…</main>
+<div id="status" role="status"></div>
+</div>
+<script>
+window.storage={
+ get:async k=>{const v=localStorage.getItem("pink2027:"+k);if(v===null)throw new Error("empty");return{value:v}},
+ set:async(k,v)=>{localStorage.setItem("pink2027:"+k,v);return{key:k}},
+ delete:async k=>{localStorage.removeItem("pink2027:"+k);return{key:k}}
+};
+const TABS=["Home","Today","Week","Month","Year","Tasks","Focus","Goals","Habits","Challenges","Projects","Travel","Studies","Money","Wellness","Vision","Manifest","Journal","Style"];
+const svg=(bg,body)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><rect width='64' height='64' fill='${bg}'/>${body}</svg>`)}")`;
+const spots=(c,f)=>[[12,12],[44,8],[28,34],[54,42],[10,52],[42,56]].map(([x,y],i)=>`<ellipse cx='${x}' cy='${y}' rx='${7-i%3}' ry='${5+i%2}' fill='${f}' stroke='${c}' stroke-width='3' stroke-dasharray='9 4'/>`).join("");
+const PRINTS={
+Leopard:svg("#f6c1d0",spots("#7c2449","#e77ba3")),
+"Pink leopard":svg("#e8a5b2",spots("#6e1731","#cf6c83")),
+Zebra:svg("#fff5f8",`<path d='M0 8Q20 0 34 12T64 8V16Q45 24 30 18T0 18ZM0 34Q22 40 40 30L64 36Q40 38 26 48T0 44ZM20 60Q40 46 64 56V62Q42 56 30 64Z' fill='#d94f86'/>`),
+Cow:svg("#fff",`<path d='M6 8q14-12 20 2t-10 16Q0 26 6 8M38 34q18-10 22 8t-14 16q-16-4-8-24M46 4q14 2 8 14t-12-2M8 46q14-4 12 10t-14 4' fill='#f08db1'/>`),
+Tiger:svg("#ffabc8",`<path d='M0 6L34 14 0 18ZM64 20L24 32 64 34ZM0 40L38 46 0 54ZM64 52L34 60 64 64Z' fill='#9c2457'/>`),
+"Rose croc":svg("#d9638f",`<g fill='#ee8aaf' stroke='#a82e60' stroke-width='2'><rect x='2' y='2' width='18' height='12' rx='5'/><rect x='24' y='1' width='24' height='15' rx='6'/><rect x='50' y='3' width='13' height='12' rx='5'/><rect x='1' y='19' width='27' height='18' rx='7'/><rect x='32' y='20' width='30' height='16' rx='7'/><rect x='3' y='41' width='17' height='21' rx='6'/><rect x='24' y='40' width='20' height='13' rx='5'/><rect x='47' y='39' width='16' height='22' rx='6'/></g>`)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const today=()=>iso(new Date());
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fresh=()=>({folders:["Self care:Pink leopard","Career:Rose croc","Money:Leopard","Home:Cow","Travel:Zebra","Wellness:Tiger"].map(s=>{const[name,print]=s.split(":");return{id:uid(),name,print,notes:"",items:[]}}),days:{},goals:[],habits:[],vision:[],manifest:[],journal:[],name:"Princess",waterGoal:8,events:[],tasks:[],challenges:[],projects:[],trips:[],bucket:[],assign:[],expenses:[],budget:"",months:{},weeks:{},thoughts:[],quote:0});
+let S=fresh(),tab="Home",day=today(),open=null,canSave=true,timer=null,images={},armed=null;
+const $=id=>document.getElementById(id);
+const say=t=>$("status").textContent=t;
+async function load(){
+ if(!window.storage){canSave=false;say("Saving isn't available here. Open this inside Claude to keep your entries.");return render()}
+ try{const r=await window.storage.get("book",false);S={...fresh(),...JSON.parse(r.value)}}
+ catch(e){if(e.code==="read_failed"||e instanceof SyntaxError){canSave=false;say("Couldn't load your saved book, so saving is paused. Reload to try again.")}}
+ S.folders.forEach(f=>{if(f.print==="Wine croc")f.print="Rose croc"});
+ render();
+ for(const v of S.vision){try{images[v.id]=(await window.storage.get("img:"+v.id,false)).value}catch(e){}}
+ if(tab==="Vision")render();
+}
+async function save(){
+ clearTimeout(timer);timer=null;if(!canSave)return;
+ try{if(!await window.storage.set("book",JSON.stringify(S),false))throw 0;say("Saved")}catch(e){say("Not saved. Keep this open and make another edit to retry.")}
+}
+function touch(){if(!canSave)return;say("Saving…");clearTimeout(timer);timer=setTimeout(save,700)}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&timer)save()});
+// Every editable field points at its data with a path
+const get=p=>p.split(".").reduce((o,k)=>o[k],S);
+function put(p,v){const k=p.split("."),last=k.pop();k.reduce((o,x)=>o[x],S)[last]=v;touch()}
+const field=(p,ph,type="text")=>`<input type="${type}" data-p="${p}" value="${esc(get(p))}" placeholder="${ph}" aria-label="${ph}">`;
+const area=(p,ph)=>`<textarea data-p="${p}" placeholder="${ph}" aria-label="${ph}">${esc(get(p))}</textarea>`;
+const del=(list,i)=>`<button class="x" data-a="del" data-v="${list}|${i}" aria-label="Delete">${armed===list+"|"+i?"Tap to delete":"✕"}</button>`;
+const checks=list=>get(list).map((t,i)=>`<div class="row"><input type="checkbox" data-p="${list}.${i}.done" ${t.done?"checked":""} aria-label="Done"><input class="${t.done?"done":""}" data-p="${list}.${i}.text" value="${esc(t.text)}" aria-label="Item">${del(list,i)}</div>`).join("");
+const adder=(a,ph,v="")=>`<div class="row"><input id="new-${a}" placeholder="${ph}" aria-label="${ph}" data-enter="${a}"><button class="go" data-a="${a}" data-v="${v}">Add</button></div>`;
+function dayData(){return S.days[day]||(S.days[day]={intention:"",top:[],plan:"",water:0})}
+function week(){const d=new Date(day+"T12:00");d.setDate(d.getDate()-(d.getDay()+6)%7);return[...Array(7)].map((_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return iso(x)})}
+const datePick=()=>`<input type="date" id="day" value="${day}" aria-label="Choose a day">`;
+const views={
+Home(){
+ if(open){const i=S.folders.findIndex(f=>f.id===open),f=S.folders[i],p="folders."+i;
+  return`<button data-a="back">Back to folders</button><h3>Folder name</h3>${field(p+".name","Folder name")}<h3>Print</h3><select data-p="${p}.print" aria-label="Print">${Object.keys(PRINTS).map(k=>`<option ${k===f.print?"selected":""}>${k}</option>`).join("")}</select><h3>To do</h3>${checks(p+".items")}${adder("item","Add something",i)}<h3>Notes</h3>${area(p+".notes","Ideas, plans, little details")}<p>${del("folders",i)} <span class="muted">Delete this folder</span></p>`}
+ return`<h2>My folders</h2><div class="folders">${S.folders.map(f=>`<button class="folder" data-a="open" data-v="${f.id}"><span class="icon" style='background-image:${(PRINTS[f.print]||PRINTS.Leopard).replace(/'/g,"&#39;")}'></span><span class="serif">${esc(f.name)}</span></button>`).join("")}</div><h3>New folder</h3>${adder("folder","Name your folder")}<h3>Keep a copy</h3><p class="muted">Backs up your writing. Vision board photos aren't included.</p><button data-a="backup">Show backup</button> <button data-a="restore">Restore from backup</button><textarea id="bk" aria-label="Backup text" placeholder="Your backup appears here. To restore, paste one here."></textarea>`},
+Today(){dayData();const p="days."+day;return`<h2>Daily plan</h2>${datePick()}<h3>Today I choose to feel</h3>${field(p+".intention","Calm, confident, glowing")}<h3>Priorities</h3>${checks(p+".top")}${adder("top","Add a priority")}<h3>Schedule and notes</h3>${area(p+".plan","9:00 …")}<h3>Water</h3><button data-a="water" data-v="-1" aria-label="Remove a glass">−</button> <span>${get(p+".water")} glasses</span> <button data-a="water" data-v="1" aria-label="Add a glass">+</button>`},
+Goals(){return`<h2>2027 goals</h2>${adder("goal","A goal for this year")}${S.goals.map((g,i)=>`<div class="card"><div class="row">${field(`goals.${i}.text`,"Goal")}${del("goals",i)}</div><div class="row"><span class="muted">Area</span>${field(`goals.${i}.area`,"Career, health…")}<span class="muted">By</span>${field(`goals.${i}.by`,"Target date","date")}</div>${field(`goals.${i}.step`,"My next small step")}<input type="range" min="0" max="100" step="5" data-p="goals.${i}.pct" value="${g.pct}" aria-label="Progress"><div class="muted">${g.pct}% there</div></div>`).join("")||'<p class="muted">Write your first goal above.</p>'}`},
+Habits(){const w=week();return`<h2>Habits</h2>${datePick()}<p class="muted">Tap the days you showed up. Weeks start Monday.</p>${S.habits.map((h,i)=>`<div class="card"><div class="row">${field(`habits.${i}.text`,"Habit")}${del("habits",i)}</div><div class="days">${w.map((d,n)=>`<button class="${h.log[d]?"on":""}" aria-pressed="${!!h.log[d]}" data-a="tick" data-v="${i}|${d}">${"MTWTFSS"[n]}<br>${+d.slice(8)}</button>`).join("")}</div></div>`).join("")}${adder("habit","Add a habit")}`},
+Vision(){return`<h2>Vision board</h2><p class="muted">Add photos of the life you're building.</p><input type="file" id="pic" accept="image/*" aria-label="Add a photo"><div class="board">${S.vision.map((v,i)=>`<figure>${images[v.id]?`<img src="${images[v.id]}" alt="${esc(v.text)}">`:'<p class="muted">Photo loading or unavailable</p>'}${field(`vision.${i}.text`,"Caption")}${del("vision",i)}</figure>`).join("")}</div>`},
+Manifest(){return`<h2>Manifestations</h2><p class="muted">Write it as if it's already true, then give it one action you can take.</p>${adder("wish","I am…")}${S.manifest.map((m,i)=>`<div class="card"><div class="row">${field(`manifest.${i}.text`,"Affirmation")}${del("manifest",i)}</div>${field(`manifest.${i}.action`,"One action toward it")}<label class="row"><input type="checkbox" data-p="manifest.${i}.got" ${m.got?"checked":""}> It happened</label></div>`).join("")}`},
+Journal(){return`<h2>Journal</h2><button class="go" data-a="entry">New entry</button>${S.journal.map((j,i)=>`<div class="card"><div class="row">${field(`journal.${i}.date`,"Date","date")}${del("journal",i)}</div>${field(`journal.${i}.title`,"Title")}${area(`journal.${i}.text`,"What's on your heart?")}</div>`).join("")}`}};
+function render(){
+ $("date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+ $("nav").innerHTML=TABS.map(t=>`<button class="${t===tab?"on":""}" data-a="tab" data-v="${t}">${t}</button>`).join("");
+ $("main").innerHTML=views[tab]();
+}
+const val=a=>$("new-"+a).value.trim();
+const actions={
+ tab:v=>{tab=v;open=null},open:v=>open=v,back:()=>open=null,
+ folder:()=>{const n=val("folder");if(n)S.folders.push({id:uid(),name:n,print:Object.keys(PRINTS)[S.folders.length%6],notes:"",items:[]})},
+ item:i=>{const t=val("item");if(t)S.folders[i].items.push({text:t,done:false})},
+ top:()=>{const t=val("top");if(t)dayData().top.push({text:t,done:false})},
+ goal:()=>{const t=val("goal");if(t)S.goals.push({text:t,area:"",by:"",step:"",pct:0})},
+ habit:()=>{const t=val("habit");if(t)S.habits.push({text:t,log:{}})},
+ wish:()=>{const t=val("wish");if(t)S.manifest.push({text:t,action:"",got:false})},
+ entry:()=>S.journal.unshift({date:today(),title:"",text:""}),
+ water:v=>{const d=dayData();d.water=Math.max(0,d.water+Number(v))},
+ tick:v=>{const[i,d]=v.split("|"),l=S.habits[i].log;l[d]?delete l[d]:l[d]=1},
+ del:v=>{if(armed!==v){armed=v;return}const[p,i]=v.split("|"),[gone]=get(p).splice(i,1);armed=null;if(p==="folders")open=null;if(p==="vision"&&window.storage)window.storage.delete("img:"+gone.id,false).catch(()=>{})}
+};
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+ if(a==="backup"){$("bk").value=JSON.stringify(S);$("bk").select();return say("Copy this text somewhere safe.")}
+ if(a==="restore"){try{const d=JSON.parse($("bk").value);if(!Array.isArray(d.folders))throw 0;S={...fresh(),...d};touch();render()}catch(x){say("That isn't a complete backup. Paste the whole text and try again.")}return}
+ if(a!=="del")armed=null;
+ const m=a.match(/^(step|pack)(\d+)$/);
+ if(m){const t=val(a);if(t)S[m[1]==="step"?"projects":"trips"][m[2]].items.push({text:t,done:false})}else actions[a](v);if(!["tab","open","back"].includes(a)&&!(a==="del"&&armed))touch();render();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.enter)e.target.parentNode.querySelector("button").click()});
+document.addEventListener("input",e=>{const t=e.target,p=t.dataset.p;if(!p||t.type==="checkbox")return;put(p,t.type==="range"?+t.value:t.value);if(t.type==="range")t.nextElementSibling.textContent=t.value+"% there"});
+document.addEventListener("change",e=>{const t=e.target;
+ if(t.id==="day"){if(t.value){day=t.value;render()}return}
+ if(t.id==="pic"){return addPhoto(t.files[0])}
+ if(t.type==="checkbox"){put(t.dataset.p,t.checked);render()}
+});
+function addPhoto(file){
+ if(!file)return;const url=URL.createObjectURL(file),img=new Image();
+ img.onerror=()=>say("Couldn't read that photo. Try a JPG or PNG.");
+ img.onload=async()=>{
+  const k=Math.min(1,800/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=img.width*k;c.height=img.height*k;
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+  const id=uid(),data=c.toDataURL("image/jpeg",.75);
+  if(canSave){try{if(!await window.storage.set("img:"+id,data,false))throw 0}catch(e){return say("That photo didn't save. Please try adding it again.")}}
+  images[id]=data;S.vision.push({id,text:""});touch();if(tab==="Vision")render();
+ };
+ img.src=url;
+}
+const QUOTES=["Soft days still count.","I am allowed to bloom slowly.","Romanticize the little things.","Pretty plans, brave steps.","I keep promises to myself."];
+const HOL={"01-01":"New Year's Day","02-14":"Valentine's Day","10-31":"Halloween","12-25":"Christmas Day"};
+let month=today()<"2027"?"2027-01":today().slice(0,7),query="",focusEnd=0,focusMin=25;
+const at=d=>new Date(d+"T12:00");
+const nice=(d,o={weekday:"short",month:"short",day:"numeric"})=>at(d).toLocaleDateString(undefined,o);
+const add=(d,n)=>{const x=at(d);x.setDate(x.getDate()+n);return iso(x)};
+const until=d=>Math.round((at(d)-at(today()))/864e5);
+const onDay=d=>[...(HOL[d.slice(5)]?[HOL[d.slice(5)]]:[]),...S.events.filter(e=>e.date===d).map(e=>(e.time?e.time+" ":"")+e.text),...S.tasks.filter(t=>t.due===d).map(t=>t.text),...S.assign.filter(t=>t.due===d).map(t=>t.text)];
+const tile=(n,l,go)=>`<button class="tile" data-a="tab" data-v="${go}"><span class="big serif">${n}</span>${l}</button>`;
+const ratio=l=>l.filter(x=>x.done).length+"/"+l.length;
+const eventList=d=>S.events.map((e,i)=>e.date===d?`<div class="row">${field(`events.${i}.time`,"Time","time")}${field(`events.${i}.text`,"Event")}${del("events",i)}</div>`:"").join("");
+const taskRows=(name,filter,due="due")=>S[name].map((t,i)=>filter(t)?`<div class="card"><div class="row"><input type="checkbox" data-p="${name}.${i}.done" ${t.done?"checked":""} aria-label="Done">${field(`${name}.${i}.text`,"Title")}${del(name,i)}</div><div class="row">${name==="assign"?field(`assign.${i}.course`,"Class"):""}${field(`${name}.${i}.${due}`,"Due date","date")}</div></div>`:"").join("");
+const monthData=()=>S.months[month]||(S.months[month]={about:"",top:[]});
+const logDays=(c,i)=>`<div class="days">${[...Array(c.len)].map((_,n)=>`<button class="${c.log[n]?"on":""}" aria-pressed="${!!c.log[n]}" data-a="chday" data-v="${i}|${n}">${n+1}</button>`).join("")}</div>`;
+Object.assign(views,{
+Week(){const w=week(),k=w[0];S.weeks[k]||(S.weeks[k]={top:[]});return`<h2>Weekly planner</h2>${datePick()}<h3>Weekly priorities</h3>${checks(`weeks.${k}.top`)}${adder("wtop","Add a priority",k)}${w.map(d=>`<div class="card"><button data-a="goday" data-v="${d}">${nice(d)}</button>${onDay(d).map(x=>`<div>♡ ${esc(x)}</div>`).join("")}</div>`).join("")}`},
+Month(){const m=monthData(),first=month+"-01",lead=(at(first).getDay()+6)%7,len=new Date(+month.slice(0,4),+month.slice(5),0).getDate();
+ return`<h2>${nice(first,{month:"long",year:"numeric"})}</h2><div class="row"><button data-a="month" data-v="-1">Previous</button><button data-a="month" data-v="1">Next</button></div>${field(`months.${month}.about`,"What is this month about?")}<div class="cal">${[..."MTWTFSS"].map(x=>`<b>${x}</b>`).join("")}${"<i></i>".repeat(lead)}${[...Array(len)].map((_,i)=>{const d=month+"-"+String(i+1).padStart(2,"0");return`<button class="${d===day?"on":""}" data-a="pick" data-v="${d}" aria-label="${nice(d)}">${i+1}${onDay(d).slice(0,2).map(x=>`<span>${esc(x)}</span>`).join("")}</button>`}).join("")}</div><h3>${nice(day)}</h3>${onDay(day).map(x=>`<div>♡ ${esc(x)}</div>`).join("")}${eventList(day)}${adder("event","Add an event on this day")}<h3>Monthly priorities</h3>${checks(`months.${month}.top`)}${adder("mtop","Add a priority")}`},
+Year(){return`<h2>Year overview</h2><div class="tiles">${[...Array(12)].map((_,i)=>{const k="2027-"+String(i+1).padStart(2,"0");return`<button class="tile" data-a="gomonth" data-v="${k}"><span class="serif">${nice(k+"-01",{month:"long"})}</span><br>${S.events.filter(e=>e.date.startsWith(k)).length} events<br><small>${esc(S.months[k]?.about||"")}</small></button>`}).join("")}</div>`},
+Tasks(){return`<h2>Tasks</h2>${adder("task","Add a task")}${taskRows("tasks",t=>!t.done)}<h3>Finished</h3>${taskRows("tasks",t=>t.done)}<h3>Thoughts</h3>${adder("thought","Catch a thought")}${S.thoughts.map((t,i)=>`<div class="row">${field(`thoughts.${i}.text`,"Thought")}${del("thoughts",i)}</div>`).join("")}`},
+Focus(){return`<h2>Focus timer</h2><div class="tile"><span class="big serif" id="clock">${clock()}</span>${focusEnd?'<button data-a="stop">Stop</button>':[15,25,45].map(n=>`<button data-a="start" data-v="${n}">${n} min</button>`).join(" ")}</div><p class="muted">${S.days[today()]?.focus||0} focus minutes today. Keep the planner open while the timer runs.</p>`},
+Challenges(){return`<h2>Challenges</h2><p class="muted">Small promises to yourself. Tap each day you complete.</p><div class="chips">${[["75 Hard",75],["75 Soft",75],["Reading",30],["No spend",30],["Journaling",30],["Study streak",30]].map(([n,l])=>`<button data-a="preset" data-v="${n}|${l}">${n}, ${l} days</button>`).join("")}</div>${adder("challenge","My own 30-day challenge")}${S.challenges.map((c,i)=>{const n=Object.keys(c.log).length;return`<div class="card"><div class="row">${field(`challenges.${i}.text`,"Challenge")}${del("challenges",i)}</div><p class="muted">${n} of ${c.len} days</p><div class="bar"><i style="width:${n/c.len*100}%"></i></div><h3>Daily rules</h3>${area(`challenges.${i}.rules`,"Write your daily rules")}${logDays(c,i)}</div>`}).join("")}`},
+Projects(){return`<h2>My projects</h2>${adder("project","Start something")}${S.projects.map((p,i)=>`<div class="card"><div class="row">${field(`projects.${i}.text`,"Project")}${del("projects",i)}</div>${checks(`projects.${i}.items`)}${adder("step"+i,"Next step",i)}</div>`).join("")}`},
+Travel(){return`<h2>My travels</h2>${adder("trip","Where are we going?")}${S.trips.map((t,i)=>{const n=t.from?until(t.from):null;return`<div class="card"><div class="row">${field(`trips.${i}.text`,"Destination")}${del("trips",i)}</div>${n>0?`<div class="tile"><span class="big serif">${n}</span>days to go</div>`:""}<div class="row">${field(`trips.${i}.from`,"Leaving","date")}${field(`trips.${i}.to`,"Coming home","date")}</div><h3>Bookings and packing</h3>${checks(`trips.${i}.items`)}${adder("pack"+i,"Add to the list",i)}</div>`}).join("")}<h3>Travel bucket list</h3>${checks("bucket")}${adder("bucket","A place I dream about")}`},
+Studies(){return`<h2>Studies</h2>${adder("assign","Add an assignment")}${taskRows("assign",()=>true)}`},
+Money(){const m=today().slice(0,7),spent=S.expenses.filter(e=>e.date.startsWith(m)).reduce((a,e)=>a+(+e.amt||0),0);return`<h2>Money</h2><h3>Monthly budget</h3>${field("budget","Amount","number")}<p>Spent this month: ${spent.toFixed(2)}${S.budget?`, left: ${(S.budget-spent).toFixed(2)}`:""}</p>${adder("expense","What did you buy?")}${S.expenses.map((e,i)=>`<div class="card"><div class="row">${field(`expenses.${i}.text`,"Item")}${del("expenses",i)}</div><div class="row">${field(`expenses.${i}.amt`,"Amount","number")}${field(`expenses.${i}.date`,"Date","date")}</div></div>`).join("")}`},
+Wellness(){dayData();const p="days."+day;return`<h2>Wellness</h2>${datePick()}<h3>Mood</h3>${field(p+".mood","How do I feel?")}<h3>Sleep</h3>${field(p+".sleep","Hours slept","number")}<h3>Movement</h3>${field(p+".move","Pilates, a walk, rest")}<h3>Self care</h3>${area(p+".care","What did I do just for me?")}${water()}<h3>Daily glass goal</h3>${field("waterGoal","Glasses","number")}`}
+});
+const water=()=>`<h3>Water</h3><button data-a="water" data-v="-1" aria-label="Remove a glass">−</button> <span>${dayData().water} of ${esc(S.waterGoal)} glasses</span> <button class="go" data-a="water" data-v="1">+ Glass</button>`;
+function clock(){const s=focusEnd?Math.max(0,Math.ceil((focusEnd-Date.now())/1000)):focusMin*60;return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+setInterval(()=>{if(!focusEnd)return;if(Date.now()>=focusEnd){focusEnd=0;const k=today(),d=S.days[k]||(S.days[k]={intention:"",top:[],plan:"",water:0});d.focus=(d.focus||0)+focusMin;touch();say("Focus session done, princess!");if(tab==="Focus")render()}else if($("clock"))$("clock").textContent=clock()},1000);
+function found(){const q=query.toLowerCase();if(!q)return"";const hit=[];
+ [["events","Month"],["tasks","Tasks"],["goals","Goals"],["journal","Journal"],["projects","Projects"],["trips","Travel"],["assign","Studies"],["thoughts","Tasks"]].forEach(([k,t])=>S[k].forEach(x=>{const text=[x.title,x.text].filter(Boolean).join(" ");if(text.toLowerCase().includes(q))hit.push(`<button data-a="tab" data-v="${t}">${esc(text.slice(0,60))}</button>`)}));
+ return hit.join("")||'<span class="muted">Nothing found</span>'}
+const folderView=views.Home;
+views.Home=()=>{if(open)return folderView();const t=today(),d=S.days[t],h=new Date().getHours(),trip=S.trips.filter(x=>x.from&&until(x.from)>=0).sort((a,b)=>a.from.localeCompare(b.from))[0];
+ return`<h2>Good ${h<12?"morning":h<18?"afternoon":"evening"}</h2>${field("name","Your name")}<div class="tile"><p class="serif">${QUOTES[S.quote%QUOTES.length]}</p><button data-a="quote">Another</button></div><div class="chips">${[["Plan today","Today"],["Task","Tasks"],["Event","Month"],["Thought","Tasks"],["Expense","Money"],["Assignment","Studies"],["Goal","Goals"],["Journal entry","Journal"]].map(([l,v])=>`<button data-a="tab" data-v="${v}">+ ${l}</button>`).join("")}</div><input id="q" type="search" placeholder="Search my planner" aria-label="Search my planner" value="${esc(query)}"><div class="chips" id="hits">${found()}</div><h3>My day at a glance</h3><div class="tiles">${tile(ratio(d?.top||[]),"priorities","Today")}${tile(ratio(S.tasks.filter(x=>x.due===t)),"tasks due","Tasks")}${tile(S.habits.filter(x=>x.log[t]).length+"/"+S.habits.length,"habits","Habits")}${tile((d?.water||0)+"/"+esc(S.waterGoal),"water","Wellness")}${tile(d?.focus||0,"focus min","Focus")}${trip?tile(until(trip.from),"days to "+esc(trip.text),"Travel"):""}</div>`+folderView()};
+Object.assign(actions,{
+ goday:v=>{day=v;tab="Today"},pick:v=>day=v,gomonth:v=>{month=v;day=v+"-01";tab="Month"},
+ month:v=>{const x=at(month+"-01");x.setMonth(x.getMonth()+Number(v));month=iso(x).slice(0,7);day=month+"-01"},
+ quote:()=>S.quote++,
+ event:()=>{const t=val("event");if(t)S.events.push({date:day,time:"",text:t})},
+ wtop:k=>{const t=val("wtop");if(t)S.weeks[k].top.push({text:t,done:false})},
+ mtop:()=>{const t=val("mtop");if(t)monthData().top.push({text:t,done:false})},
+ task:()=>{const t=val("task");if(t)S.tasks.push({text:t,due:today(),done:false})},
+ thought:()=>{const t=val("thought");if(t)S.thoughts.unshift({text:t})},
+ preset:v=>{const[n,l]=v.split("|");S.challenges.push({text:n,len:+l,log:{},rules:""})},
+ challenge:()=>{const t=val("challenge");if(t)S.challenges.push({text:t,len:30,log:{},rules:""})},
+ chday:v=>{const[i,n]=v.split("|"),l=S.challenges[i].log;l[n]?delete l[n]:l[n]=1},
+ project:()=>{const t=val("project");if(t)S.projects.push({text:t,items:[]})},
+ trip:()=>{const t=val("trip");if(t)S.trips.push({text:t,from:"",to:"",items:[]})},
+ bucket:()=>{const t=val("bucket");if(t)S.bucket.push({text:t,done:false})},
+ assign:()=>{const t=val("assign");if(t)S.assign.push({text:t,course:"",due:"",done:false})},
+ expense:()=>{const t=val("expense");if(t)S.expenses.unshift({text:t,amt:"",date:today()})},
+ start:v=>{focusMin=+v;focusEnd=Date.now()+v*60000},stop:()=>focusEnd=0
+});
+document.addEventListener("input",e=>{if(e.target.id==="q"){query=e.target.value;$("hits").innerHTML=found()}});
+const FONTS={Elegant:'Didot,"Bodoni 72",Georgia,serif',Handwritten:'"Bradley Hand","Segoe Print",cursive',Script:'"Snell Roundhand","Savoye LET",cursive',Typewriter:'"American Typewriter","Courier New",serif',Clean:'"Avenir Next",Avenir,"Segoe UI",sans-serif'};
+const BGS={"Polka dots":c=>`radial-gradient(circle,#fff 3px,transparent 4px) 0 0/22px 22px,${c}`,Gingham:c=>`repeating-linear-gradient(0deg,#fff8 0 14px,transparent 14px 28px),repeating-linear-gradient(90deg,#fff8 0 14px,transparent 14px 28px),${c}`,Stripes:c=>`repeating-linear-gradient(90deg,#fff9 0 12px,transparent 12px 28px),${c}`,Plain:c=>c,"My photo":c=>images.bg?`url("${images.bg}") center/cover fixed,${c}`:c};
+const style=()=>({bg:"Polka dots",font:"Elegant",color:"#f9c9da",accent:"#c2457c",...S.style});
+function paint(){const t=style(),r=document.documentElement.style;
+ document.body.style.background=(BGS[t.bg]||BGS.Plain)(t.color);
+ r.setProperty("--wine",t.accent);
+ $("fontcss").textContent=`h1,h2,h3,.serif,.script{font-family:${FONTS[t.font]||FONTS.Elegant}}button.go,nav button.on{background:${t.accent}}`}
+const pickOne=(k,list)=>`<select data-style="${k}" aria-label="${k}">${Object.keys(list).map(n=>`<option ${n===style()[k]?"selected":""}>${n}</option>`).join("")}</select>`;
+views.Style=()=>`<h2>Make it yours</h2><h3>Background</h3>${pickOne("bg",BGS)}<h3>My background photo</h3><input type="file" id="bgpic" accept="image/*" aria-label="Background photo"><h3>Heading font</h3>${pickOne("font",FONTS)}<h3>Background color</h3><input type="color" data-style="color" value="${style().color}" aria-label="Background color"><h3>Button color</h3><input type="color" data-style="accent" value="${style().accent}" aria-label="Button color"><p><button data-a="unstyle">Back to original pink</button></p>`;
+actions.unstyle=()=>{S.style={}};
+const draw=render;render=()=>{draw();paint()};
+document.addEventListener("change",e=>{const t=e.target;
+ if(t.dataset.style){S.style={...S.style,[t.dataset.style]:t.value};touch();render()}
+ if(t.id==="bgpic"&&t.files[0]){const url=URL.createObjectURL(t.files[0]),img=new Image();
+  img.onerror=()=>say("Couldn't read that photo. Try a JPG or PNG.");
+  img.onload=async()=>{const k=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+   const data=c.toDataURL("image/jpeg",.7);
+   try{await window.storage.set("img:bg",data)}catch(x){return say("That photo didn't save. Your phone's space for this planner may be full.")}
+   images.bg=data;S.style={...S.style,bg:"My photo"};touch();render()};
+  img.src=url}
+});
+window.storage.get("img:bg").then(r=>{images.bg=r.value;if(S.style)paint()}).catch(()=>{});
+load();
+</script>
+</body>
+</html>
